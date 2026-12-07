@@ -1,0 +1,129 @@
+
+@import "tailwindcss";
+
+
+/* ========================================
+   1. ANIMAÇÃO DAS LUZES DO FUNDO
+======================================== */
+
+@keyframes floating-glow {
+
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.6;
+    }
+
+    50% {
+        transform: translate(25px, -30px) scale(1.15);
+        opacity: 1;
+    }
+
+}
+
+
+/* Animação normal */
+.glow-animation {
+    animation: floating-glow 12s ease-in-out infinite;
+}
+
+
+/* Animação mais lenta */
+.glow-animation-slow {
+    animation: floating-glow 18s ease-in-out infinite;
+}
+
+
+
+/* ========================================
+   2. ANIMAÇÃO DA BORDA DO CARTÃO
+======================================== */
+
+@keyframes border-glow {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+}
+
+
+/* Estrutura do cartão */
+.glass-border {
+    position: relative;
+    isolation: isolate;
+}
+
+
+/* Elemento responsável pelo brilho */
+.glass-border::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -1px;
+
+    border-radius: inherit;
+
+    padding: 1px;
+
+
+    /* Gradiente colorido */
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(129, 140, 248, 0.7),
+        rgba(236, 72, 153, 0.6),
+        rgba(96, 165, 250, 0.7),
+        transparent
+    );
+
+
+    /* Movimento do gradiente */
+    background-size: 300% 300%;
+
+    animation: border-glow 8s ease-in-out infinite;
+
+
+    /* Máscara para mostrar somente a borda */
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+
+    mask-composite: exclude;
+
+
+    /* Evita interferência nos elementos */
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+
+
+/* ========================================
+   3. ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .glow-animation,
+    .glow-animation-slow,
+    .glass-border::before {
+
+        animation: none;
+
+    }
+
+}
